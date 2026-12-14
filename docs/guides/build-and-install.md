@@ -4,6 +4,31 @@
 
 本页的“安装”先放进**新的私有暂存目录**，不写入系统路径，不注册服务。命令默认从包含 `CMakeLists.txt`、`CMakePresets.json` 的工程根目录执行。下文 Linux 使用 shell，Windows 单独给出 PowerShell 示例。只运行来源可信并通过校验的源码和工具。
 
+## 一键打包
+
+在 Linux x86_64 上从项目根目录运行以下命令。脚本只在本地构建和打包。
+
+```bash
+./build-all.sh --check
+./build-all.sh
+(cd build-release/binaries && sha256sum -c SHA256SUMS)
+```
+
+默认构建下表所有目标。单独构建时传入一个参数，例如 `./build-all.sh win64`。也可按目标预检，例如 `./build-all.sh linux --check`。预检覆盖基础工具及离线输入，完整依赖由编译和打包步骤检查。
+
+| 参数 | 产物 | 构建准备 |
+|---|---|---|
+| linux | x86_64 Agent 压缩包、Host AppImage | 本机双端编译依赖、qmake6、squashfs-tools、AppImage Type 2 runtime |
+| armv7hf | 32 位硬浮点 Agent 压缩包 | Linaro ARM GCC 7.5、Perl、Make、OpenSSL 和 json-c 源码归档 |
+| aarch64 | 64 位 ARM Agent 压缩包 | Linaro AArch64 GCC 7.4，其余同上 |
+| win64 | Windows x64 Host ZIP | xPack MinGW、Qt 6 原生 rcc、7z、Wine、Windows Qt MinGW 包 |
+
+GitHub 源码未附带离线归档。ARM 需要将 `openssl.tar.gz` 和 `json-c.tar.xz` 放入 `third_party/sources/`，Windows 默认从同一目录读取 `qt-win-base.7z`。脚本依据[离线输入清单](../review/vendor-inputs.sha256)核验所选归档。已有解压的 Qt 时可设置 `STUDIO_QT_WINDOWS_DIR` 指向含 bin 和 plugins 的绝对路径。Linux 默认查找 electron-builder 的 appimage-12.0.1 缓存，也可指定 `APPIMAGE_RUNTIME` 及对应的 `APPIMAGE_RUNTIME_SHA256`。
+
+交叉编译器默认安装在 `/opt`。可用 `ARMV7HF_PREFIX`、`AARCH64_PREFIX`、`STUDIO_MINGW_PREFIX` 指定含末尾短横线的编译器前缀。切换 ARM 工具链或依赖版本前，先移走对应的 `build-cross/<架构>` 缓存。
+
+每次构建的日志和产物保存在 `build-release/run.*/`。成功后 `build-release/binaries/` 指向本次的 packages 目录，单平台构建只展示该目标。失败时仍指向上次成功的产物。
+
 ## 一、先选构建目标
 
 | 手头环境 | 建议目标 | 产物和用途 |

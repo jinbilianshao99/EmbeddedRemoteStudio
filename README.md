@@ -4,6 +4,8 @@
 
 [文档导航](docs/README.md) · [编译安装](docs/guides/build-and-install.md) · [操作手册](docs/guides/user-guide.md) · [升级](docs/guides/upgrade.md) · [排错](docs/guides/troubleshooting.md) · [验收](docs/guides/acceptance.md)
 
+在 Linux x86_64 构建机上运行 `./build-all.sh` 可生成五个发布包。工具链、离线输入和单平台用法见[一键打包](docs/guides/build-and-install.md#一键打包)。
+
 > **实现依据**：[docs/design.md](docs/design.md) 是唯一的架构与需求基线（V2.0）。实现任何功能前先读它；与本文档或现有代码冲突时，以 design.md 为准。
 >
 > **参考资料**：[ERS3 协议速查](docs/protocol.md) · [首轮审查](docs/review/README.md) · [历史验收记录](docs/verification.md)。历史记录里的测试结果和离线依赖清单只适用于当时的版本和环境。
