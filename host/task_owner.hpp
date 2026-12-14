@@ -17,7 +17,7 @@ public:
     void forget() {
         key_.fill(0);
         key_.clear();
-        history_={};
+        history_=QUuid{};
     }
     static QString target(const QString& profile,const QString& endpoint,
                           const QByteArray& pin,const QString& authenticatedId) {

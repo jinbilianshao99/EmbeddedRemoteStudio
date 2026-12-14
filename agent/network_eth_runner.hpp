@@ -136,7 +136,7 @@ struct Reader {
         if(!same()) return {};
         const auto now=Clock::now();
         const auto deadline=budget.reserve(now);
-        if(now>=deadline) return {};
+        if(Clock::now()>=deadline) return {};
         const auto output=run(program.executable.fd,group,name,deadline);
         if(output.empty() || Clock::now()>=deadline || !same()) return {};
         return parse(group,name,output);

@@ -15,7 +15,7 @@ done
 # Use a native Qt 6 resource compiler for both binaries.
 rcc=${STUDIO_QT_RCC:-}
 if [ -z "$rcc" ]; then
-    for tool in rcc6 /usr/lib/qt6/libexec/rcc /usr/lib/qt6/bin/rcc; do
+    for tool in rcc6 /usr/lib/qt6/libexec/rcc /usr/lib/qt6/bin/rcc /usr/lib/qt6/rcc; do
         if command -v "$tool" >/dev/null; then rcc=$tool; break; fi
     done
 fi

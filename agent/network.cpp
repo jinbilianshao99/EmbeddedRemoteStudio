@@ -5,6 +5,10 @@
 #include "network_fallback.hpp"
 #include "network_probe.hpp"
 #include <net/if_arp.h>
+// Older glibc net/if_arp.h omits the Linux CAN hardware type.
+#ifndef ARPHRD_CAN
+#define ARPHRD_CAN 280
+#endif
 #include <linux/rtnetlink.h>
 #include <linux/ethtool.h>
 #include <linux/sockios.h>
