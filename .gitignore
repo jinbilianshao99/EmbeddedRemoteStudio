@@ -1,0 +1,9 @@
+/build*/
+*.user
+__pycache__/
+/local-device/
+/build-iteration/
+/cmake-build-debug/
+/.idea/
+/.tasks.json.outputs/
+/third_party/sources/

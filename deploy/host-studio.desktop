@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Host Studio
+Comment=Embedded Linux device workspace
+Exec=host-studio
+Icon=host-studio
+Terminal=false
+Categories=Development;

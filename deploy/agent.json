@@ -1,0 +1,18 @@
+{
+  "network": {
+    "mode": "dual",
+    "bind_address": "127.0.0.1",
+    "control_port": 19000,
+    "data_port": 19001
+  },
+  "tls": {"certificate": "device.crt", "private_key": "device.key"},
+  "authentication": {"credential_file": "credential"},
+  "debug": {
+    "enabled": true,
+    "core_search_paths": ["/var/lib/systemd/coredump", "/var/crash", "/core"],
+    "log_paths": ["/var/log/syslog", "/var/log/messages", "/var/log/kern.log"],
+    "core_list_limit": 100,
+    "max_core_download_bytes": 2147483648
+  },
+  "file_service": {"checkpoint_directory": ".upload-checkpoints"}
+}

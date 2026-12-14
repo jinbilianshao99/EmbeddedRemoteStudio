@@ -1,0 +1,24 @@
+[Unit]
+Description=EmbeddedRemoteStudio Device Agent
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/etc/device-agent/agent.json
+
+[Service]
+Type=simple
+WorkingDirectory=/var/lib/device-agent
+StateDirectory=device-agent
+StateDirectoryMode=0700
+UMask=0077
+ExecStartPre=/usr/local/bin/device-agent config-check /etc/device-agent/agent.json
+ExecStart=/usr/local/bin/device-agent start /etc/device-agent/agent.json
+ExecReload=/bin/kill -HUP $MAINPID
+LimitNOFILE=4096
+MemoryMax=192M
+Restart=on-failure
+RestartSec=3
+# Let an independent network transaction guard finish rollback if the main process exits.
+KillMode=process
+
+[Install]
+WantedBy=multi-user.target

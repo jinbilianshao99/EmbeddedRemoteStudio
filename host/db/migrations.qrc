@@ -1,0 +1,5 @@
+<RCC>
+  <qresource prefix="/host/db">
+    <file>migrations/001_workspace.sql</file>
+  </qresource>
+</RCC>

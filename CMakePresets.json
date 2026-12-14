@@ -1,0 +1,66 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "linux-release",
+      "displayName": "Linux Release",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build-linux-release",
+      "cacheVariables": {"CMAKE_BUILD_TYPE": "Release"},
+      "condition": {"type": "equals", "lhs": "${hostSystemName}", "rhs": "Linux"}
+    },
+    {
+      "name": "windows-release",
+      "displayName": "Windows x64 Release",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build-windows-release",
+      "cacheVariables": {"CMAKE_BUILD_TYPE": "Release", "STUDIO_AGENT": "OFF"},
+      "condition": {"type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows"}
+    },
+    {
+      "name": "cross-armv7hf",
+      "displayName": "Device Agent armv7hf (cross)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build-cross/armv7hf/studio",
+      "toolchainFile": "${sourceDir}/cmake/toolchains/linux-target.cmake",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "STUDIO_HOST": "OFF",
+        "STUDIO_TESTS": "OFF",
+        "BUILD_TESTING": "OFF",
+        "ERS_TARGET_ARCH": "armv7hf",
+        "ERS_CROSS_PREFIX": "/opt/gcc-linaro-7.5.0-2019.12-x86_64_arm-linux-gnueabihf/bin/arm-linux-gnueabihf-",
+        "ERS_TARGET_SYSROOT": "${sourceDir}/build-cross/armv7hf/sysroot",
+        "OPENSSL_USE_STATIC_LIBS": "ON"
+      },
+      "condition": {"type": "equals", "lhs": "${hostSystemName}", "rhs": "Linux"}
+    },
+    {
+      "name": "cross-aarch64",
+      "displayName": "Device Agent aarch64 (cross)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build-cross/aarch64/studio",
+      "toolchainFile": "${sourceDir}/cmake/toolchains/linux-target.cmake",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "STUDIO_HOST": "OFF",
+        "STUDIO_TESTS": "OFF",
+        "BUILD_TESTING": "OFF",
+        "ERS_TARGET_ARCH": "aarch64",
+        "ERS_CROSS_PREFIX": "/opt/gcc-linaro-7.4.1-2019.02-x86_64_aarch64-linux-gnu/bin/aarch64-linux-gnu-",
+        "ERS_TARGET_SYSROOT": "${sourceDir}/build-cross/aarch64/sysroot",
+        "OPENSSL_USE_STATIC_LIBS": "ON"
+      },
+      "condition": {"type": "equals", "lhs": "${hostSystemName}", "rhs": "Linux"}
+    }
+  ],
+  "buildPresets": [
+    {"name": "linux-release", "configurePreset": "linux-release"},
+    {"name": "windows-release", "configurePreset": "windows-release"},
+    {"name": "cross-armv7hf", "configurePreset": "cross-armv7hf"},
+    {"name": "cross-aarch64", "configurePreset": "cross-aarch64"}
+  ],
+  "testPresets": [
+    {"name": "linux-release", "configurePreset": "linux-release", "output": {"outputOnFailure": true}}
+  ]
+}

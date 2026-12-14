@@ -1,0 +1,26 @@
+{
+  "network": {
+    "mode": "dual",
+    "bind_address": "127.0.0.1",
+    "control_port": 19000,
+    "data_port": 19001
+  },
+  "tls": {
+    "enabled": true,
+    "certificate": "device.crt",
+    "private_key": "device.key"
+  },
+  "authentication": {
+    "enabled": true,
+    "mode": "token",
+    "credential_file": "credential"
+  },
+  "file_service": {
+    "root_whitelist": ["@SHARE_ROOT@"],
+    "symlink_policy": "reject"
+  },
+  "network_manager": {"enable_transactions": false},
+  "discovery": {"enabled": false},
+  "pty": {"enabled": false},
+  "debug": {"enabled": false}
+}
